@@ -103,7 +103,7 @@
       <div class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></div>
       <div class="min-w-0">
         <div class="font-semibold text-sm leading-tight truncate">Pièce de vie Home Cinema — Modèle 3D à l'échelle</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">Séjour 37 m² (HSP 3,02 m) · Cuisine / SàM 35,4 m² (+0,52 m) · Dolby Atmos 5.1.2 · Sony VPL-XW6100</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">Séjour 37 m² (HSP 3,02 m) · Cuisine / SàM 35,4 m² (+0,52 m) · Dolby Atmos 5.1.2 DALI Phantom · Sony VPL-XW6100</div>
       </div>
     </div>
 
@@ -214,17 +214,9 @@
             <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Surrounds (SR / SL)</span>
           </div>
           <select id="sel-surr-pos" class="w-full text-xs px-2 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none">
-            <option value="meuble_icw4" selected>Meuble arrière canapé · Focal 300 ICW4 (Ø 19 cm)</option>
-            <option value="walls_icw6">Murs doublage 12 cm · Focal 300 ICW6 (Ø 24 cm)</option>
+            <option value="meuble_k60" selected>Meuble arrière canapé · DALI Phantom K-60 (Ø 26,5 cm)</option>
+            <option value="walls_k60">Murs doublage 12 cm · DALI Phantom K-60 (Ø 26,5 cm)</option>
           </select>
-        </div>
-
-        <div class="pt-2 border-t border-[var(--border)] space-y-1">
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <span class="font-semibold uppercase tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">Suspension FL</span>
-            <span id="fl-height-readout" class="font-mono font-medium whitespace-nowrap">2,20 m · tige 82 cm</span>
-          </div>
-          <input id="rng-fl-height" type="range" min="1.50" max="2.88" step="0.05" value="2.20" class="w-full accent-[var(--primary)] cursor-pointer" />
         </div>
       </div>
 
@@ -258,7 +250,8 @@
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Distance projection</span><span class="font-mono font-medium">5,00 m (ratio 1,72:1)</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Lens Shift Sony V</span><span class="font-mono font-medium">+19 % (max ±85 %)</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Caisson proj. (L × H)</span><span class="font-mono font-medium">60 cm × base 82 cm</span></div>
-            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Surrounds SR / SL</span><span id="summary-surr" class="font-mono font-medium">300 ICW4 (Ø 19 cm) · meuble</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Frontales FR / FL</span><span class="font-mono font-medium">2× M-80 A plafond · ±25°</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Surrounds SR / SL</span><span id="summary-surr" class="font-mono font-medium">DALI K-60 (Ø 26,5 cm) · meuble</span></div>
           </div>
         </div>
       </div>
@@ -294,43 +287,43 @@
       id: 'centrale',
       short: 'Centrale',
       name: 'Voie Centrale',
-      model: 'Focal 300 IWLCR6 (encastrée)',
+      model: 'DALI Phantom M-375 (encastrée)',
       colorHex: '#f59e0b',
       colorRGB: [0.96, 0.62, 0.04],
-      pos: [0.00, 0.70, 2.43], // horizontally mounted under 86cm screen bottom bar
+      pos: [0.00, 0.69, 2.35], // horizontally mounted under 86cm screen bottom bar, 4.2 cm clear of M 06 glass!
       aim: MLP,
-      dims: '600 × 220 × 98 mm (encastr. 93 mm)',
-      heightLabel: '0,70 m (bord sup. 0,81 m < 0,86 m)',
+      dims: '775 × 250 × 106 mm (découpe 751 × 226, prof. 100)',
+      heightLabel: '0,69 m (bord sup. 0,815 m < 0,86 m)',
       targetAz: '0°',
-      note: 'Montée horizontalement dans le mur Ouest plein juste avant la baie M 06, sous le bord inférieur de l\'écran (86 cm). Tweeter & médium orientables vers le canapé.'
+      note: 'Montée horizontalement (module tweeter hybride pivoté à 90°) dans le mur Ouest sous la barre d\'écran (86 cm), décalée à Z = 2,35 m pour rester à 4,2 cm de la baie M 06. Profondeur d\'encastrement 100 mm dans les 12 cm de doublage du poteau central (charge close intégrée à 2 radiateurs passifs 7").'
     },
     {
       id: 'fr',
       short: 'FR',
       name: 'Frontale Droite (FR)',
-      model: 'Focal Dôme Flax (murale)',
+      model: 'DALI Phantom M-80 A (plafond 25°)',
       colorHex: '#0ea5e9',
       colorRGB: [0.06, 0.65, 0.91],
-      pos: [0.14, 1.50, 0.75],
+      pos: [0.80, CEIL_Y - 0.01, 0.88],
       aim: MLP,
-      dims: '172 × 144 × 143 mm (satellite)',
-      heightLabel: '1,50 m du sol · 75 cm du mur Nord',
+      dims: 'Ø 290 mm × prof. 134 mm (découpe Ø 261)',
+      heightLabel: '3,02 m (plafond · 80 cm mur Ouest, 88 cm mur Nord)',
       targetAz: '-22° à -30°',
-      note: 'Décalée à 75 cm du mur Nord (vers l\'écran) à 1,50 m du sol afin de dégager totalement son cône acoustique du volume du poêle (prof. 70 cm), tout en restant à 40 cm du bord de toile (22 cm de la réservation écran) et dans l\'angle idéal Dolby (-23,2°).'
+      note: 'Encastrée au plafond avec HP 7" SMC incliné à 25° + tweeter 28 mm orientable vers le canapé. Symétrie parfaite avec FL (4,67 m = distance Centrale, azimut -25,1° idéal Dolby), dégagée de 33,5 cm devant le carter écran, 31,5 cm à l\'Ouest du poêle (ligne directe dégagée de +40 cm) et loin du ventilateur.'
     },
     {
       id: 'fl',
       short: 'FL',
       name: 'Frontale Gauche (FL)',
-      model: 'Focal Dôme Flax (suspendue plafond)',
+      model: 'DALI Phantom M-80 A (plafond 25°)',
       colorHex: '#0284c7',
       colorRGB: [0.01, 0.52, 0.78],
-      pos: [0.28, 2.20, 6.95], // updated dynamically by state.flHeight
+      pos: [0.80, CEIL_Y - 0.01, 4.48],
       aim: MLP,
-      dims: '172 × 144 × 143 mm (suspension plafond)',
-      heightLabel: '2,20 m (suspendue à 82 cm du plafond)',
+      dims: 'Ø 290 mm × prof. 134 mm (découpe Ø 261)',
+      heightLabel: '3,02 m (plafond · entraxe FR↔FL 3,60 m)',
       targetAz: '+22° à +30°',
-      note: 'Le pilier Sud-Ouest étant entièrement à l\'extérieur de l\'angle vitré M 06 / M 05, FL est suspendue au plafond dans le coin intérieur (en retrait des rails rideaux) et inclinée vers le point d\'écoute. Hauteur réglable via le curseur.'
+      note: 'Symétrique exacte de FR autour de l\'axe écran/canapé (entraxe 3,60 m, débord de 36 cm hors image 2,90 m). Recul 4,67 m identique à FR et Centrale, azimut Dolby +25,1°, élévation contenue (+24,6°) pour préserver 30° de séparation verticale avec les Atmos TR/TL. Prévoir plénum ≥ 14 cm.'
     },
     {
       id: 'sub',
@@ -350,57 +343,57 @@
       id: 'tr',
       short: 'TR',
       name: 'Atmos Plafond Droite (TR)',
-      model: 'Enceinte plafond Atmos (encastrée)',
+      model: 'DALI Phantom K-60 (plafond Atmos)',
       colorHex: '#10b981',
       colorRGB: [0.06, 0.73, 0.51],
       pos: [4.24, CEIL_Y - 0.01, 1.42],
       aim: [4.55, 1.08, 2.35],
-      dims: 'Ø 244 mm (encastrée plafond)',
+      dims: 'Ø 265 mm × prof. 102 mm (découpe Ø 223)',
       heightLabel: '3,02 m (plafond séjour)',
       targetAz: 'Élévation 45°–65°',
-      note: 'Encastrée au plafond devant l\'assise du canapé (entraxe ~2,65–2,70 m avec TL). Élévation ~55° conforme aux recommandations Dolby Atmos Top Middle/Front.'
+      note: 'DALI Phantom K-60 (woofer 6,5" fibres de bois + tweeter 28 mm orientable) encastrée au plafond devant l\'assise du canapé (entraxe 2,62 m avec TL, à 3,44 m derrière les M-80 A frontales pour une séparation verticale Atmos nette).'
     },
     {
       id: 'tl',
       short: 'TL',
       name: 'Atmos Plafond Gauche (TL)',
-      model: 'Enceinte plafond Atmos (encastrée)',
+      model: 'DALI Phantom K-60 (plafond Atmos)',
       colorHex: '#059669',
       colorRGB: [0.02, 0.59, 0.41],
       pos: [4.24, CEIL_Y - 0.01, 4.04],
       aim: [4.55, 1.08, 3.00],
-      dims: 'Ø 244 mm (encastrée plafond)',
+      dims: 'Ø 265 mm × prof. 102 mm (découpe Ø 223)',
       heightLabel: '3,02 m (plafond séjour)',
       targetAz: 'Élévation 45°–65°',
-      note: 'Symétrique de TR par rapport à l\'axe de l\'écran (Z = 2,68 m). Positionnée à ~4,0 m de l\'écran, juste à l\'aplomb de l\'avant du canapé.'
+      note: 'Symétrique de TR par rapport à l\'axe de l\'écran (Z = 2,68 m), à l\'aplomb de l\'avant du canapé et bien dégagée (74 cm) du ventilateur de plafond.'
     },
     {
       id: 'sr',
       short: 'SR',
       name: 'Surround Droite (SR)',
-      model: 'Focal 300 ICW6 (encastrée mur 12 cm)',
+      model: 'DALI Phantom K-60 (encastrée mur 12 cm)',
       colorHex: '#f43f5e',
       colorRGB: [0.96, 0.25, 0.37],
       pos: [5.11, 1.30, 0.00],
       aim: MLP,
-      dims: 'Ø 244 mm × prof. 105 mm (découpe Ø 216)',
+      dims: 'Ø 265 mm × prof. 102 mm (découpe Ø 223)',
       heightLabel: '1,30 m du sol séjour',
       targetAz: '-90° à -110°',
-      note: 'Encastrée dans le doublage fin de 12 cm devant le poteau béton Nord (marge arrière serrée de ~1,5–2 cm !). Angle azimutal idéal (~ -100°) et hauteur 1,30 m bien dégagée au-dessus du dossier.'
+      note: 'Encastrée dans le doublage fin de 12 cm devant le poteau béton Nord (prof. 102 mm → marge arrière ~1,8 cm avant béton). Angle azimutal idéal (~ -100°) et hauteur 1,30 m dégagée au-dessus du dossier.'
     },
     {
       id: 'sl',
       short: 'SL',
       name: 'Surround Gauche (SL)',
-      model: 'Focal 300 ICW6 (encastrée mur 12 cm)',
+      model: 'DALI Phantom K-60 (encastrée mur 12 cm)',
       colorHex: '#e11d48',
       colorRGB: [0.88, 0.11, 0.28],
       pos: [5.11, 1.30, zSouth(5.11)],
       aim: MLP,
-      dims: 'Ø 244 mm × prof. 105 mm (découpe Ø 216)',
+      dims: 'Ø 265 mm × prof. 102 mm (découpe Ø 223)',
       heightLabel: '1,30 m du sol séjour',
       targetAz: '+90° à +110°',
-      note: 'Encastrée dans le doublage de 12 cm devant le poteau béton Sud (mur biais à -6,26°). Marge arrière identique (~1,5–2 cm avant béton). Angle parfait (+96°), distance 4,07 m.'
+      note: 'Encastrée dans le doublage de 12 cm devant le poteau béton Sud (mur biais à -6,26°). Profondeur 102 mm (marge ~1,8 cm avant béton). Angle parfait (+96°), distance 4,07 m.'
     },
     {
       id: 'proj',
@@ -422,8 +415,7 @@
   const state = {
     selectedId: 'proj',
     subMode: 'rear_bench_north', // 'rear_bench_north' | 'rear_bench' | 'north_bench' | 'plan_orig'
-    surrMode: 'meuble_icw4',     // 'meuble_icw4' | 'walls_icw6'
-    flHeight: 2.20,              // ceiling-suspended FL height above séjour floor (1.50..2.88 m)
+    surrMode: 'meuble_k60',      // 'meuble_k60' | 'walls_k60'
     xray: false,
     cutSouth: false,
     showCeiling: false,
@@ -437,19 +429,19 @@
   };
 
   function getSurroundConfig(id) {
-    if (state.surrMode === 'meuble_icw4') {
+    if (state.surrMode === 'meuble_k60') {
       const isSR = (id === 'sr');
       return {
-        model: 'Focal 300 ICW4 (encastrée meuble)',
-        pos: [5.24, 1.11, isSR ? 0.50 : 5.11], // flush on West front face at North/South extremities of rear wooden meuble (entraxe 4.61 m)
+        model: 'DALI Phantom K-60 (encastrée meuble)',
+        pos: [5.24, 1.08, isSR ? 0.52 : 5.09], // flush on West front face at North/South extremities of rear wooden meuble (entraxe 4.57 m)
         aim: MLP,
-        dims: 'Ø 192 mm × prof. 93 mm (découpe Ø 163)',
-        heightLabel: '1,11 m du sol séjour (+59 cm sur SàM)',
+        dims: 'Ø 265 mm × prof. 102 mm (découpe Ø 223)',
+        heightLabel: '1,08 m du sol séjour (+56 cm sur SàM)',
         targetAz: isSR ? '-90° à -110°' : '+90° à +110°',
-        note: 'Encastrée en haut de façade aux extrémités Nord/Sud du meuble bois arrière (à 20 cm des bords, entraxe 4,61 m, au-dessus de la niche caisson) : azimut Dolby idéal (-105° / +104°), bon recul (2,26–2,50 m), axe au-dessus des oreilles (1,11 m) et aucune contrainte de profondeur (93 mm dans 50 cm de meuble).'
+        note: 'DALI Phantom K-60 encastrée en haut de façade aux extrémités du meuble bois (à 22 cm des bords, entraxe 4,57 m, azimut Dolby idéal -105° / +104°, recul 2,24–2,48 m, axe à hauteur d\'oreille 1,08 m). Profondeur 102 mm très à l\'aise dans 50 cm de meuble ; au-dessus de la niche SVS 2000 (sommet ~0,90 m), le bandeau supérieur de 29 cm accueille juste la découpe Ø 223 mm (0,97–1,19 m).'
       };
     }
-    return null; // use baseline Focal 300 ICW6 wall config from EQUIPMENT_BASE
+    return null; // use baseline DALI Phantom K-60 wall config from EQUIPMENT_BASE
   }
 
   function getSubConfig() {
@@ -494,14 +486,6 @@
       if (item.id === 'sr' || item.id === 'sl') {
         const scfg = getSurroundConfig(item.id);
         if (scfg) return { ...item, ...scfg };
-      }
-      if (item.id === 'fl') {
-        const dropCm = Math.round((CEIL_Y - state.flHeight) * 100);
-        return {
-          ...item,
-          pos: [0.28, state.flHeight, 6.95],
-          heightLabel: `${state.flHeight.toFixed(2).replace('.', ',')} m (tige plafond ${dropCm} cm)`
-        };
       }
       return item;
     });
@@ -1014,19 +998,19 @@
     const hoodTarget = xray ? tr : op;
     const woodHood = xray ? [0.69, 0.51, 0.34, 0.30] : C.woodWarm;
     const woodHoodDark = xray ? [0.52, 0.37, 0.23, 0.32] : C.woodDark;
-    const wingTarget = (xray && state.surrMode === 'meuble_icw4') ? tr : op;
-    const woodWing = (xray && state.surrMode === 'meuble_icw4') ? [0.69, 0.51, 0.34, 0.28] : C.woodWarm;
+    const wingTarget = (xray && state.surrMode === 'meuble_k60') ? tr : op;
+    const woodWing = (xray && state.surrMode === 'meuble_k60') ? [0.69, 0.51, 0.34, 0.28] : C.woodWarm;
 
     // Continuous front apron behind sofa (X = 5.24..5.29, Y = 0.18..0.52, Z = 0.30..5.31)
     op.addBox(5.265, (STEP_Y + DINING_Y)/2, 2.805, 0.05, DINING_Y - STEP_Y, 5.01, C.woodDark, 0, true);
 
     // 1) NORTH WING (Z = 0.30..2.36)
     if (state.subMode === 'rear_bench_north') {
-      // Carved niche at North end (Z = 0.30..0.85, Y = 0.52..0.99) for SVS 2000, with 23 cm upper compartment (Y = 0.99..1.22) for SR Focal 300 ICW4
-      wingTarget.addBox(5.49, 1.105, 0.575, 0.50, 0.23, 0.55, woodWing, 0, true); // upper fascia / SR compartment above niche
-      op.addBox(5.26, 0.755, 0.575, 0.04, 0.47, 0.55, C.woodDark, 0, true); // West backing cheek (behind sofa)
-      op.addBox(5.71, 0.755, 0.33,  0.06, 0.47, 0.06, C.woodWarm, 0, true); // slim NE oak corner support leg
-      op.addBox(5.49, 0.535, 0.575, 0.44, 0.025, 0.48, [0.16, 0.16, 0.18, 1.0], 0, false); // acoustic isolation pad
+      // Carved niche at North end (Z = 0.30..0.85, Y = 0.52..0.93) for SVS 2000, with 29 cm upper compartment (Y = 0.93..1.22) for SR DALI Phantom K-60 (Ø 265 mm)
+      wingTarget.addBox(5.49, 1.075, 0.575, 0.50, 0.29, 0.55, woodWing, 0, true); // upper fascia / SR compartment above niche
+      op.addBox(5.26, 0.725, 0.575, 0.04, 0.41, 0.55, C.woodDark, 0, true); // West backing cheek (behind sofa)
+      op.addBox(5.71, 0.725, 0.33,  0.06, 0.41, 0.06, C.woodWarm, 0, true); // slim NE oak corner support leg
+      op.addBox(5.49, 0.5275, 0.575, 0.44, 0.015, 0.48, [0.16, 0.16, 0.18, 1.0], 0, false); // thin acoustic isolation pad
       // Solid North wing between niche (0.85) and projector bay (2.36)
       wingTarget.addBox(5.49, (DINING_Y + mbTopY)/2, 1.605, 0.50, 0.70, 1.51, woodWing, 0, true);
     } else {
@@ -1050,11 +1034,11 @@
     if (state.subMode === 'rear_bench') {
       // Solid South wing between projector bay (3.02) and South niche (4.76)
       wingTarget.addBox(5.49, (DINING_Y + mbTopY)/2, 3.89, 0.50, 0.70, 1.74, woodWing, 0, true);
-      // Carved niche at South end (Z = 4.76..5.31, Y = 0.52..0.99) for SVS 2000, with 23 cm upper compartment (Y = 0.99..1.22) for SL Focal 300 ICW4
-      wingTarget.addBox(5.49, 1.105, 5.035, 0.50, 0.23, 0.55, woodWing, 0, true); // upper fascia / SL compartment above niche
-      op.addBox(5.72, 0.755, 5.035, 0.04, 0.47, 0.55, C.woodDark, 0, true); // East back panel
-      op.addBox(5.70, 0.755, 5.29,  0.08, 0.47, 0.04, C.woodWarm, 0, true); // SE trim post
-      op.addBox(5.48, 0.535, 5.035, 0.44, 0.025, 0.48, [0.16, 0.16, 0.18, 1.0], 0, false); // acoustic pad
+      // Carved niche at South end (Z = 4.76..5.31, Y = 0.52..0.93) for SVS 2000, with 29 cm upper compartment (Y = 0.93..1.22) for SL DALI Phantom K-60 (Ø 265 mm)
+      wingTarget.addBox(5.49, 1.075, 5.035, 0.50, 0.29, 0.55, woodWing, 0, true); // upper fascia / SL compartment above niche
+      op.addBox(5.72, 0.725, 5.035, 0.04, 0.41, 0.55, C.woodDark, 0, true); // East back panel
+      op.addBox(5.70, 0.725, 5.29,  0.08, 0.41, 0.04, C.woodWarm, 0, true); // SE trim post
+      op.addBox(5.48, 0.5275, 5.035, 0.44, 0.015, 0.48, [0.16, 0.16, 0.18, 1.0], 0, false); // thin acoustic pad
     } else {
       wingTarget.addBox(5.49, (DINING_Y + mbTopY)/2, 4.165, 0.50, 0.70, 2.29, woodWing, 0, true);
     }
@@ -1175,12 +1159,13 @@
       op.addEdge([0, CEIL_Y, 0], [0, CEIL_Y, zSouth(0)], cEdge);
       op.addEdge([0, CEIL_Y, zSouth(0)], [10.85, CEIL_Y, zSouth(10.85)], cEdge);
       op.addEdge([10.85, CEIL_Y, 0], [10.85, CEIL_Y, zSouth(10.85)], cEdge);
-      // Atmos entraxe dashed guide line on ceiling plane (TR <-> TL)
+      // Front M-80 A & Atmos K-60 ceiling alignment guide lines
+      op.addEdge([0.80, CEIL_Y - 0.01, 0.88], [0.80, CEIL_Y - 0.01, 4.48], [0.06, 0.65, 0.91, 0.72]);
       op.addEdge([4.24, CEIL_Y - 0.01, 1.42], [4.24, CEIL_Y - 0.01, 4.04], [0.06, 0.73, 0.51, 0.75]);
     }
 
     // -----------------------------------------------------------------------
-    // G. HIGHLIGHTED HOME CINEMA SPEAKERS & SONY VPL-XW6100 PROJECTOR
+    // G. HIGHLIGHTED HOME CINEMA SPEAKERS (DALI PHANTOM) & SONY VPL-XW6100
     // -----------------------------------------------------------------------
     const equipment = getEquipmentList();
 
@@ -1191,59 +1176,49 @@
         ? [Math.min(1, eq.colorRGB[0]*1.25 + 0.15), Math.min(1, eq.colorRGB[1]*1.25 + 0.15), Math.min(1, eq.colorRGB[2]*1.25 + 0.15), 1.0]
         : [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 1.0];
       const darkBody = [0.11, 0.12, 0.15, 1.0];
-      const flaxCone = [0.76, 0.67, 0.48, 1.0]; // iconic Focal Flax cone color!
+      const woodFiberCone = [0.56, 0.24, 0.18, 1.0]; // iconic DALI reddish-brown wood-fiber SMC cone!
       const [x, y, z] = eq.pos;
 
       if (eq.id === 'centrale') {
-        // Focal 300 IWLCR6: 600 W (along Z) × 220 H × 98 D mm recessed into West wall (X = 0 -> -0.098)
-        op.addBox(-0.048, y, z, 0.098, 0.220, 0.600, darkBody, 0, true, hiCol);
-        // Highlighted flush bezel frame on X = 0.008
-        op.addBox(0.008, y, z, 0.016, 0.235, 0.615, hiCol, 0, true);
-        // Dual 6.5" Flax woofers + central midrange/tweeter plate!
-        op.addCylinder([0.014, y, z - 0.19], [0.022, y, z - 0.19], 0.075, 0.068, flaxCone, 16);
-        op.addCylinder([0.014, y, z + 0.19], [0.022, y, z + 0.19], 0.075, 0.068, flaxCone, 16);
-        op.addBox(0.018, y, z, 0.010, 0.14, 0.12, [0.22, 0.24, 0.28, 1.0], 0, false);
-        op.addCylinder([0.020, y + 0.03, z], [0.028, y + 0.03, z], 0.022, 0.020, hiCol, 12);
-        // Highlight ring when selected
-        if (isSel) {
-          tr.addBox(0.02, y, z, 0.06, 0.30, 0.68, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.26], 0, false, null, false);
+        // DALI Phantom M-375 mounted horizontally: 775 W (along Z) × 250 H × 106 D mm (100 mm recessed into West wall)
+        op.addBox(-0.050, y, z, 0.100, 0.226, 0.751, darkBody, 0, true, hiCol); // sealed 100 mm recessed enclosure
+        // Highlighted flush magnetic grille frame (775 × 250 mm on X = 0.006)
+        op.addBox(0.006, y, z, 0.012, 0.250, 0.775, hiCol, 0, true);
+        // Dark inner baffle + 3× 7" DALI wood-fiber cones (1 active SMC woofer + 2 passive radiators) + rotated hybrid tweeter module
+        op.addBox(0.012, y, z, 0.006, 0.214, 0.735, [0.16, 0.17, 0.20, 1.0], 0, false);
+        for (const dz of [-0.265, -0.085, 0.265]) {
+          op.addCylinder([0.014, y, z + dz], [0.022, y, z + dz], 0.082, 0.072, woodFiberCone, 18);
+          op.addCylinder([0.021, y, z + dz], [0.026, y, z + dz], 0.024, 0.020, darkBody, 12);
         }
-      } else if (eq.id === 'fr') {
-        // Focal Dôme Flax satellite (172 × 144 × 143 mm) wall-mounted at Y = 1.50 m, aimed at MLP!
+        // Rotated hybrid tweeter module (28 mm dome + planar ribbon)
+        op.addBox(0.017, y, z + 0.095, 0.008, 0.135, 0.095, [0.24, 0.26, 0.30, 1.0], 0, false);
+        op.addCylinder([0.020, y - 0.025, z + 0.095], [0.027, y - 0.025, z + 0.095], 0.018, 0.015, hiCol, 12);
+        op.addBox(0.022, y + 0.032, z + 0.095, 0.006, 0.048, 0.018, [0.78, 0.80, 0.84, 1.0], 0, false); // ribbon tweeter
+        if (isSel) {
+          tr.addBox(0.02, y, z, 0.06, 0.32, 0.84, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.26], 0, false, null, false);
+        }
+      } else if (eq.id === 'fr' || eq.id === 'fl') {
+        // DALI Phantom M-80 A in-ceiling angled speaker:
+        // Grille Ø 290 mm (r=0.145), cutout Ø 261 mm (r=0.1305), mounting depth 134 mm above CEIL_Y!
         const dir = v3.norm(v3.sub(eq.aim, eq.pos));
-        // Wall bracket mount on West NW solid wall
-        op.addCylinder([0.0, y, z], eq.pos, 0.032, 0.022, [0.25, 0.27, 0.31, 1.0], 10);
-        // Iconic spherical aluminum dome body
-        op.addSphere(eq.pos, 0.088, darkBody, 10, 14);
-        // Highlight collar ring + Flax driver front face aimed at MLP
-        const facePt = v3.add(eq.pos, v3.scale(dir, 0.068));
-        const coneTip = v3.add(eq.pos, v3.scale(dir, 0.082));
-        op.addCylinder(eq.pos, facePt, 0.086, 0.076, hiCol, 16);
-        op.addCylinder(facePt, coneTip, 0.056, 0.048, flaxCone, 14);
+        const hDir = v3.norm([dir[0], 0, dir[2]]);
+        const sin25 = Math.sin(25 * Math.PI / 180);
+        const cos25 = Math.cos(25 * Math.PI / 180);
+        const tiltAxis = v3.norm([hDir[0] * sin25, -cos25, hDir[2] * sin25]); // 25° fixed angled SMC woofer toward MLP!
+        // Rear chassis recessed 134 mm above ceiling (visible in ceiling/X-ray inspection!)
+        op.addCylinder([x, CEIL_Y, z], [x, CEIL_Y + 0.134, z], 0.1305, 0.122, darkBody, 22, true, true, true);
+        // Highlighted Ø 290 mm outer magnetic bezel flush on ceiling
+        op.addCylinder([x, CEIL_Y - 0.018, z], [x, CEIL_Y + 0.004, z], 0.145, 0.145, hiCol, 24);
+        // Dark acoustic recess cavity
+        op.addCylinder([x, CEIL_Y - 0.020, z], [x, CEIL_Y - 0.014, z], 0.124, 0.124, darkBody, 20);
+        // 25°-angled 7" DALI wood-fiber SMC driver aimed toward sofa + adjustable 28 mm tweeter
+        const wooferCenter = [x - hDir[0] * 0.022, CEIL_Y - 0.016, z - hDir[2] * 0.022];
+        op.addCylinder(wooferCenter, v3.add(wooferCenter, v3.scale(tiltAxis, 0.022)), 0.088, 0.078, woodFiberCone, 18);
+        op.addCylinder(v3.add(wooferCenter, v3.scale(tiltAxis, 0.020)), v3.add(wooferCenter, v3.scale(tiltAxis, 0.028)), 0.025, 0.020, darkBody, 12);
+        const twCenter = [x + hDir[0] * 0.078, CEIL_Y - 0.018, z + hDir[2] * 0.078];
+        op.addCylinder(twCenter, v3.add(twCenter, v3.scale(dir, 0.022)), 0.024, 0.018, [0.22, 0.24, 0.28, 1.0], 14);
         if (isSel) {
-          tr.addSphere(eq.pos, 0.16, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.28], 8, 12, false);
-        }
-      } else if (eq.id === 'fl') {
-        // Focal Dôme Flax satellite SUSPENDED FROM CEILING (3.02 m) in SW glazed corner!
-        const dir = v3.norm(v3.sub(eq.aim, eq.pos));
-        const metalCol = [0.24, 0.27, 0.32, 1.0];
-        // Ceiling rosette / mounting plate flush on ceiling (Y = 3.02 m)
-        op.addCylinder([x, CEIL_Y - 0.022, z], [x, CEIL_Y + 0.004, z], 0.058, 0.058, hiCol, 16);
-        // Vertical suspension drop rod from ceiling down to speaker yoke
-        const yokeTopY = Math.min(CEIL_Y - 0.02, y + 0.095);
-        if (CEIL_Y - yokeTopY > 0.02) {
-          op.addCylinder([x, yokeTopY, z], [x, CEIL_Y - 0.018, z], 0.011, 0.011, metalCol, 10);
-        }
-        // Articulated ceiling yoke / collar gripping the Dôme Flax from above
-        op.addCylinder([x, y + 0.065, z], [x, yokeTopY + 0.015, z], 0.028, 0.022, metalCol, 12);
-        // Iconic spherical aluminum dome body tilted downward toward MLP
-        op.addSphere(eq.pos, 0.088, darkBody, 10, 14);
-        const facePt = v3.add(eq.pos, v3.scale(dir, 0.068));
-        const coneTip = v3.add(eq.pos, v3.scale(dir, 0.082));
-        op.addCylinder(eq.pos, facePt, 0.086, 0.076, hiCol, 16);
-        op.addCylinder(facePt, coneTip, 0.056, 0.048, flaxCone, 14);
-        if (isSel) {
-          tr.addSphere(eq.pos, 0.16, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.28], 8, 12, false);
+          tr.addSphere([x, CEIL_Y - 0.02, z], 0.23, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.26], 8, 12, false);
         }
       } else if (eq.id === 'sub') {
         // SVS SB-2000 / Pro (361 W × 371 H × 391 D mm)
@@ -1265,36 +1240,36 @@
           }
         }
       } else if (eq.id === 'tr' || eq.id === 'tl') {
-        // Ceiling Atmos round speaker (Ø 244 mm, depth 105 mm recessed above CEIL_Y)
-        op.addCylinder([x, CEIL_Y, z], [x, CEIL_Y + 0.105, z], 0.108, 0.095, darkBody, 18); // rear back-can above ceiling
-        op.addCylinder([x, CEIL_Y - 0.018, z], [x, CEIL_Y + 0.004, z], 0.128, 0.128, hiCol, 20); // outer flange bezel
-        op.addCylinder([x, CEIL_Y - 0.022, z], [x, CEIL_Y - 0.015, z], 0.088, 0.082, flaxCone, 16); // flax woofer visible from below
-        op.addCylinder([x, CEIL_Y - 0.028, z], [x, CEIL_Y - 0.020, z], 0.026, 0.022, darkBody, 12); // coaxial tweeter
+        // DALI Phantom K-60 in-ceiling Atmos speaker (grille Ø 265 mm, cutout Ø 223 mm, depth 102 mm above CEIL_Y)
+        op.addCylinder([x, CEIL_Y, z], [x, CEIL_Y + 0.102, z], 0.1115, 0.102, darkBody, 20, true, true, true); // rear chassis above ceiling
+        op.addCylinder([x, CEIL_Y - 0.018, z], [x, CEIL_Y + 0.004, z], 0.1325, 0.1325, hiCol, 22); // Ø 265 mm outer bezel
+        op.addCylinder([x, CEIL_Y - 0.023, z], [x, CEIL_Y - 0.015, z], 0.084, 0.076, woodFiberCone, 18); // 6.5" DALI wood-fiber woofer
+        op.addCylinder([x, CEIL_Y - 0.030, z], [x, CEIL_Y - 0.021, z], 0.024, 0.019, darkBody, 12); // wishbone 28 mm dome tweeter
         if (isSel) {
-          tr.addSphere([x, CEIL_Y - 0.02, z], 0.20, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.25], 8, 12, false);
+          tr.addSphere([x, CEIL_Y - 0.02, z], 0.21, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.25], 8, 12, false);
         }
       } else if (eq.id === 'sr' || eq.id === 'sl') {
-        // Dynamic surround model:
-        //  - walls_icw6:  Focal 300 ICW6 (Ø 244 mm, mounting depth 105 mm) in 12 cm wall doublage
-        //  - meuble_icw4: Focal 300 ICW4 (Ø 192 mm, mounting depth 93 mm) recessed into rear wooden meuble facing -X
-        const inMeuble = (state.surrMode === 'meuble_icw4');
+        // DALI Phantom K-60 surround (grille Ø 265 mm, cutout Ø 223 mm, mounting depth 102 mm):
+        //  - meuble_k60: recessed into rear wooden meuble facing -X at North/South extremities
+        //  - walls_k60:  recessed into 12 cm wall doublage on North/South columns
+        const inMeuble = (state.surrMode === 'meuble_k60');
         const inward = inMeuble ? [-1, 0, 0] : (eq.id === 'sr' ? [0, 0, 1] : [-sOut[0], 0, -sOut[2]]);
-        const depth  = inMeuble ? 0.093 : 0.105;
-        const rBezel = inMeuble ? 0.096 : 0.122; // Ø 192 mm vs Ø 244 mm!
-        const rCan   = inMeuble ? 0.080 : 0.106; // Ø 163 mm vs Ø 216 mm cutout!
-        const rFlax  = inMeuble ? 0.056 : 0.084; // 4" (10 cm) vs 6.5" (16.5 cm) Flax cone!
+        const depth  = 0.102;  // 102 mm mounting depth
+        const rBezel = 0.1325; // Ø 265 mm grille!
+        const rCan   = 0.1115; // Ø 223 mm cutout!
+        const rCone  = 0.084;  // 6.5" DALI wood-fiber cone!
         const backPt  = v3.add(eq.pos, v3.scale(inward, -depth));
         const frontPt = v3.add(eq.pos, v3.scale(inward, 0.015));
-        const drvPt   = v3.add(eq.pos, v3.scale(inward, 0.021));
-        // Rear chassis recessed into wall or wooden meuble (visible in X-ray mode!)
-        op.addCylinder(backPt, eq.pos, rCan * 0.90, rCan, darkBody, 18, true, true, true);
-        // Highlighted circular bezel on surface
-        op.addCylinder(eq.pos, frontPt, rBezel, rBezel, hiCol, 20);
-        // Flax woofer cone + coaxial inverted-dome tweeter
-        op.addCylinder(frontPt, drvPt, rFlax, rFlax * 0.90, flaxCone, 16);
-        op.addCylinder(drvPt, v3.add(drvPt, v3.scale(inward, 0.009)), 0.020, 0.016, darkBody, 12);
+        const drvPt   = v3.add(eq.pos, v3.scale(inward, 0.022));
+        // Rear chassis recessed into wooden meuble or 12 cm wall (visible in X-ray mode!)
+        op.addCylinder(backPt, eq.pos, rCan * 0.90, rCan, darkBody, 20, true, true, true);
+        // Highlighted Ø 265 mm circular bezel on surface
+        op.addCylinder(eq.pos, frontPt, rBezel, rBezel, hiCol, 22);
+        // 6.5" DALI wood-fiber cone + coaxial wishbone-mounted 28 mm dome tweeter
+        op.addCylinder(frontPt, drvPt, rCone, rCone * 0.90, woodFiberCone, 18);
+        op.addCylinder(drvPt, v3.add(drvPt, v3.scale(inward, 0.010)), 0.022, 0.017, darkBody, 12);
         if (isSel) {
-          tr.addSphere(eq.pos, rBezel * 1.65, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.26], 8, 12, false);
+          tr.addSphere(eq.pos, rBezel * 1.55, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.26], 8, 12, false);
         }
       } else if (eq.id === 'proj') {
         // Sony VPL-XW6100 (460 W × 210 H × 517 D mm), lens facing -X toward screen
@@ -1317,17 +1292,17 @@
       if (state.showCones && eq.id !== 'proj' && eq.id !== 'sub') {
         const coneCol = [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], isSel ? 0.26 : 0.11];
         const rayCol  = [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], isSel ? 0.88 : 0.42];
-        const isMeubleSurr = (state.surrMode === 'meuble_icw4' && (eq.id === 'sr' || eq.id === 'sl'));
+        const isMeubleSurr = (state.surrMode === 'meuble_k60' && (eq.id === 'sr' || eq.id === 'sl'));
         const dir = isMeubleSurr
-          ? v3.norm([-0.94, 0.0, eq.id === 'sr' ? 0.34 : -0.34]) // flush -X baffle + ~20° Focal orientable tweeter
+          ? v3.norm([-0.94, 0.0, eq.id === 'sr' ? 0.34 : -0.34]) // flush -X baffle + ~20° DALI tiltable tweeter
           : v3.norm(v3.sub(eq.aim, eq.pos));
         const dist = v3.len(v3.sub(eq.aim, eq.pos));
         const coneLen = isMeubleSurr
-          ? 1.65
-          : Math.min(dist * 0.72, eq.id === 'tr' || eq.id === 'tl' ? 1.85 : 2.20);
+          ? 1.75
+          : Math.min(dist * 0.72, (eq.id === 'tr' || eq.id === 'tl') ? 1.85 : 2.35);
         const endPt = v3.add(eq.pos, v3.scale(dir, coneLen));
-        const endRad = coneLen * (isMeubleSurr ? 0.46 : (eq.id === 'tr' || eq.id === 'tl' ? 0.42 : 0.30));
-        tr.addCylinder(eq.pos, endPt, 0.06, endRad, coneCol, 18, false, false, false, false);
+        const endRad = coneLen * (isMeubleSurr ? 0.46 : ((eq.id === 'tr' || eq.id === 'tl') ? 0.42 : 0.32));
+        tr.addCylinder(eq.pos, endPt, 0.07, endRad, coneCol, 18, false, false, false, false);
         op.addEdge(eq.pos, eq.aim, rayCol);
       }
     }
@@ -1374,18 +1349,12 @@
       };
       // Screen bottom bar 86 cm vertical dimension line
       addHeightCote(0.25, 4.25, 0.86, dimCol, 'z');
-      // Centrale 0.70 m height from floor
-      addHeightCote(0.05, 2.43, 0.70, [0.96, 0.62, 0.04, 0.88], 'z');
-      // FR 1.50 m height from floor + 75 cm horizontal offset from North wall
-      addHeightCote(0.14, 0.75, 1.50, [0.06, 0.65, 0.91, 0.88], 'z');
-      op.addEdge([0.05, 1.50, 0.01], [0.05, 1.50, 0.75], [0.06, 0.65, 0.91, 0.88]);
-      op.addEdge([0.05, 1.43, 0.01], [0.05, 1.57, 0.01], [0.06, 0.65, 0.91, 0.88]);
-      op.addEdge([0.05, 1.43, 0.75], [0.05, 1.57, 0.75], [0.06, 0.65, 0.91, 0.88]);
-      op.addEdge([0.28, 0.0, 6.95], [0.28, state.flHeight, 6.95], [0.01, 0.52, 0.78, 0.45]);
+      // Centrale DALI M-375 0.69 m height from floor (at Z = 2.35 m)
+      addHeightCote(0.05, 2.35, 0.69, [0.96, 0.62, 0.04, 0.88], 'z');
       // SR & SL floor-height verticals (measured from séjour floor Y = 0!)
-      if (state.surrMode === 'meuble_icw4') {
-        addHeightCote(5.21, 0.50, 1.11, [0.96, 0.25, 0.37, 0.88], 'z');
-        addHeightCote(5.21, 5.11, 1.11, [0.88, 0.11, 0.28, 0.88], 'z');
+      if (state.surrMode === 'meuble_k60') {
+        addHeightCote(5.21, 0.52, 1.08, [0.96, 0.25, 0.37, 0.88], 'z');
+        addHeightCote(5.21, 5.09, 1.08, [0.88, 0.11, 0.28, 0.88], 'z');
       } else {
         addHeightCote(5.11, 0.05, 1.30, [0.96, 0.25, 0.37, 0.88], 'x');
         addHeightCote(5.11, zSouth(5.11) - 0.05, 1.30, [0.88, 0.11, 0.28, 0.88], 'x');
@@ -1574,7 +1543,7 @@
     mlp:       { yaw: 1.57,  pitch: 0.04, dist: 0.90, target: [3.85, 1.12, 2.68] },
     section:   { yaw: 0.00,  pitch: 0.02, dist: 10.6, target: [3.65, 1.38, 2.80] },
     top:       { yaw: 0.00,  pitch: 1.53, dist: 16.2, target: [3.60, 0.50, 3.60] },
-    front:     { yaw: 1.56,  pitch: 0.14, dist: 7.90, target: [0.20, 1.35, 3.65] },
+    front:     { yaw: 1.56,  pitch: 0.04, dist: 4.65, target: [0.35, 1.72, 2.68] },
     surrounds: { yaw: 0.72,  pitch: 0.18, dist: 3.40, target: [5.11, 1.30, 0.05] },
     rear:      { yaw: -1.12, pitch: 0.26, dist: 4.10, target: [5.45, 1.18, 2.25] }
   };
@@ -1674,9 +1643,7 @@
   const DIM_MARKERS = [
     { id: 'd_scr86',      pos: [0.25, 0.36, 4.30], text: 'Bas écran 86 cm' },
     { id: 'd_step',       pos: [5.24, 0.28, 6.08], text: 'Marche +52 cm' },
-    { id: 'd_h_centrale', pos: [0.06, 0.34, 2.43], text: '↕ 0,70 m', color: '#f59e0b' },
-    { id: 'd_h_fr',       pos: [0.16, 0.62, 0.75], text: '↕ 1,50 m', color: '#0ea5e9' },
-    { id: 'd_z_fr',       pos: [0.08, 1.66, 0.375], text: '↔ 75 cm', color: '#0ea5e9' },
+    { id: 'd_h_centrale', pos: [0.06, 0.34, 2.35], text: '↕ 0,69 m', color: '#f59e0b' },
     { id: 'd_h_sr',       pos: [5.11, 0.88, 0.08], text: '↕ 1,30 m', color: '#f43f5e' },
     { id: 'd_h_sl',       pos: [5.11, 0.88, zSouth(5.11)-0.08], text: '↕ 1,30 m', color: '#e11d48' }
   ];
@@ -1723,11 +1690,12 @@
     for (const eq of eqList) {
       const el = pinEls.get(eq.id);
       if (!el) continue;
-      const offsetY = (eq.id === 'tr' || eq.id === 'tl') ? -0.14 : (eq.id === 'proj' ? 0.27 : 0.20);
+      const isCeilSpk = (eq.id === 'tr' || eq.id === 'tl' || eq.id === 'fr' || eq.id === 'fl');
+      const offsetY = isCeilSpk ? -0.16 : (eq.id === 'proj' ? 0.27 : 0.22);
       let pinPos = [eq.pos[0], eq.pos[1] + offsetY, eq.pos[2]];
-      if (eq.id === 'sub' && state.surrMode === 'meuble_icw4') {
-        if (state.subMode === 'rear_bench_north') pinPos = [5.62, 0.74, 0.33];
-        else if (state.subMode === 'rear_bench')  pinPos = [5.62, 0.74, 5.28];
+      if (eq.id === 'sub' && state.surrMode === 'meuble_k60') {
+        if (state.subMode === 'rear_bench_north') pinPos = [5.62, 0.72, 0.33];
+        else if (state.subMode === 'rear_bench')  pinPos = [5.62, 0.72, 5.28];
       }
       const p = projectPoint(pinPos, mvp, w, h);
       if (!p || p.x < -40 || p.x > w + 40 || p.y < -20 || p.y > h + 20) {
@@ -1743,9 +1711,9 @@
       let pos = dm.pos;
       let txt = dm.text;
       if (dm.id === 'd_h_sr') {
-        if (state.surrMode === 'meuble_icw4') { pos = [5.14, 0.72, 0.50]; txt = '↕ 1,11 m'; }
+        if (state.surrMode === 'meuble_k60') { pos = [5.14, 0.72, 0.52]; txt = '↕ 1,08 m'; }
       } else if (dm.id === 'd_h_sl') {
-        if (state.surrMode === 'meuble_icw4') { pos = [5.14, 0.72, 5.11]; txt = '↕ 1,11 m'; }
+        if (state.surrMode === 'meuble_k60') { pos = [5.14, 0.72, 5.09]; txt = '↕ 1,08 m'; }
       }
       if (dm.el.textContent !== txt) dm.el.textContent = txt;
       const p = projectPoint(pos, mvp, w, h);
@@ -1851,15 +1819,15 @@
 
   function focusOnEquipment(eq) {
     let yaw = 0.65, pitch = 0.25, dist = 3.6;
-    if (eq.id === 'centrale') { yaw = 1.45; pitch = 0.14; dist = 3.2; }
-    else if (eq.id === 'fr')  { yaw = 0.90; pitch = 0.18; dist = 3.0; }
-    else if (eq.id === 'fl')  { yaw = 2.15; pitch = 0.18; dist = 3.0; }
+    if (eq.id === 'centrale') { yaw = 1.45; pitch = 0.14; dist = 3.1; }
+    else if (eq.id === 'fr')  { yaw = 0.92; pitch = 0.26; dist = 3.4; }
+    else if (eq.id === 'fl')  { yaw = 2.18; pitch = 0.26; dist = 3.4; }
     else if (eq.id === 'sr')  {
-      if (state.surrMode === 'meuble_icw4') { yaw = -1.35; pitch = 0.22; dist = 2.6; }
+      if (state.surrMode === 'meuble_k60') { yaw = -1.35; pitch = 0.22; dist = 2.6; }
       else { yaw = 0.70; pitch = 0.16; dist = 2.6; }
     }
     else if (eq.id === 'sl')  {
-      if (state.surrMode === 'meuble_icw4') { yaw = -1.78; pitch = 0.22; dist = 2.6; }
+      if (state.surrMode === 'meuble_k60') { yaw = -1.78; pitch = 0.22; dist = 2.6; }
       else { yaw = 2.45; pitch = 0.16; dist = 2.8; }
     }
     else if (eq.id === 'tr' || eq.id === 'tl') { yaw = 0.72; pitch = 0.42; dist = 4.4; }
@@ -1940,7 +1908,7 @@
         document.getElementById('opt-cutsouth').checked = wantCutSouth;
         needRebuild = true;
       }
-      // Auto-enable X-ray when clicking "Surrounds 12 cm" to inspect speaker depth inside wall/meuble!
+      // Auto-enable X-ray when clicking "Surrounds" to inspect speaker depth inside wall/meuble!
       let camDst = PRESETS[key];
       if (key === 'surrounds') {
         if (!state.xray) {
@@ -1952,7 +1920,7 @@
         renderEquipmentList();
         updateInspector();
         needRebuild = true;
-        if (state.surrMode === 'meuble_icw4') {
+        if (state.surrMode === 'meuble_k60') {
           camDst = { yaw: -1.34, pitch: 0.28, dist: 4.85, target: [5.30, 1.08, 2.85] };
         }
       }
@@ -2001,12 +1969,12 @@
 
   document.getElementById('sel-surr-pos').addEventListener('change', (e) => {
     state.surrMode = e.target.value;
-    const isMeuble = (state.surrMode === 'meuble_icw4');
+    const isMeuble = (state.surrMode === 'meuble_k60');
     const sumEl = document.getElementById('summary-surr');
     if (sumEl) {
       sumEl.textContent = isMeuble
-        ? '300 ICW4 (Ø 19 cm) · meuble'
-        : '300 ICW6 · mur 12 cm';
+        ? 'DALI K-60 (Ø 26,5 cm) · meuble'
+        : 'DALI K-60 · mur 12 cm';
     }
     const surrBtn = document.querySelector('button[data-preset="surrounds"]');
     if (surrBtn) {
@@ -2018,17 +1986,6 @@
     } else {
       focusOnEquipment(getEquipmentList().find((eq) => eq.id === 'sr'));
     }
-  });
-
-  document.getElementById('rng-fl-height').addEventListener('input', (e) => {
-    state.flHeight = parseFloat(e.target.value);
-    const dropCm = Math.round((CEIL_Y - state.flHeight) * 100);
-    document.getElementById('fl-height-readout').textContent =
-      `${state.flHeight.toFixed(2).replace('.', ',')} m · tige ${dropCm} cm`;
-    state.selectedId = 'fl';
-    rebuildGeometry();
-    renderEquipmentList();
-    updateInspector();
   });
 
   document.getElementById('btn-focus-selected').addEventListener('click', () => {
