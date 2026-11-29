@@ -250,7 +250,8 @@
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Distance projection</span><span class="font-mono font-medium">5,00 m (ratio 1,72:1)</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Lens Shift Sony V</span><span class="font-mono font-medium">+19 % (max ±85 %)</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Caisson proj. (L × H)</span><span class="font-mono font-medium">60 cm × base 82 cm</span></div>
-            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Frontales FR / FL</span><span class="font-mono font-medium">2× M-80 A plafond · ±25°</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Frontales FR / FL</span><span class="font-mono font-medium">2× M-80 A · 1,00 m / ±26°</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Atmos TR / TL</span><span class="font-mono font-medium">2× K-60 · 4,24 m / 2,62 m</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Surrounds SR / SL</span><span id="summary-surr" class="font-mono font-medium">DALI K-60 (Ø 26,5 cm) · meuble</span></div>
           </div>
         </div>
@@ -304,12 +305,12 @@
       model: 'DALI Phantom M-80 A (plafond 25°)',
       colorHex: '#0ea5e9',
       colorRGB: [0.06, 0.65, 0.91],
-      pos: [0.80, CEIL_Y - 0.01, 0.88],
+      pos: [1.00, CEIL_Y - 0.01, 0.88],
       aim: MLP,
       dims: 'Ø 290 mm × prof. 134 mm (découpe Ø 261)',
-      heightLabel: '3,02 m (plafond · 80 cm mur Ouest, 88 cm mur Nord)',
+      heightLabel: '3,02 m (plafond · 1,00 m mur Ouest · 0,88 m mur Nord)',
       targetAz: '-22° à -30°',
-      note: 'Encastrée au plafond avec HP 7" SMC incliné à 25° + tweeter 28 mm orientable vers le canapé. Symétrie parfaite avec FL (4,67 m = distance Centrale, azimut -25,1° idéal Dolby), dégagée de 33,5 cm devant le carter écran, 31,5 cm à l\'Ouest du poêle (ligne directe dégagée de +40 cm) et loin du ventilateur.'
+      note: 'Encastrée au plafond à 1,00 m du mur Ouest et 0,88 m du mur Nord afin d\'optimiser le rayonnement du HP 7" SMC incliné à 25° (+ tweeter 28 mm orientable) vers le canapé (4,50 m, azimut -26,3° idéal Dolby). Dégagée de 53,5 cm devant le carter écran, 11,5 cm à l\'Ouest du poêle (ligne directe dégagée de +31 cm) et hors zone ventilateur.'
     },
     {
       id: 'fl',
@@ -318,12 +319,12 @@
       model: 'DALI Phantom M-80 A (plafond 25°)',
       colorHex: '#0284c7',
       colorRGB: [0.01, 0.52, 0.78],
-      pos: [0.80, CEIL_Y - 0.01, 4.48],
+      pos: [1.00, CEIL_Y - 0.01, 4.48],
       aim: MLP,
       dims: 'Ø 290 mm × prof. 134 mm (découpe Ø 261)',
-      heightLabel: '3,02 m (plafond · entraxe FR↔FL 3,60 m)',
+      heightLabel: '3,02 m (plafond · 1,00 m mur Ouest · 4,48 m mur Nord)',
       targetAz: '+22° à +30°',
-      note: 'Symétrique exacte de FR autour de l\'axe écran/canapé (entraxe 3,60 m, débord de 36 cm hors image 2,90 m). Recul 4,67 m identique à FR et Centrale, azimut Dolby +25,1°, élévation contenue (+24,6°) pour préserver 30° de séparation verticale avec les Atmos TR/TL. Prévoir plénum ≥ 14 cm.'
+      note: 'Symétrique exacte de FR autour de l\'axe écran/canapé (entraxe FR↔FL 3,60 m, débord de 36 cm hors image 2,90 m). Recul 4,50 m identique à FR, azimut Dolby +26,3°, élévation +25,4° (3,24 m devant les Atmos TR/TL). Prévoir plénum ≥ 14 cm.'
     },
     {
       id: 'sub',
@@ -349,9 +350,9 @@
       pos: [4.24, CEIL_Y - 0.01, 1.42],
       aim: [4.55, 1.08, 2.35],
       dims: 'Ø 265 mm × prof. 102 mm (découpe Ø 223)',
-      heightLabel: '3,02 m (plafond séjour)',
+      heightLabel: '3,02 m (plafond · 4,24 m mur Ouest · 1,42 m mur Nord)',
       targetAz: 'Élévation 45°–65°',
-      note: 'DALI Phantom K-60 (woofer 6,5" fibres de bois + tweeter 28 mm orientable) encastrée au plafond devant l\'assise du canapé (entraxe 2,62 m avec TL, à 3,44 m derrière les M-80 A frontales pour une séparation verticale Atmos nette).'
+      note: 'DALI Phantom K-60 (woofer 6,5" fibres de bois + tweeter 28 mm orientable) encastrée au plafond à 4,24 m du mur Ouest (1,00 m devant le meuble arrière) et 1,42 m du mur Nord (entraxe 2,62 m avec TL, à 3,24 m derrière les M-80 A frontales).'
     },
     {
       id: 'tl',
@@ -363,9 +364,9 @@
       pos: [4.24, CEIL_Y - 0.01, 4.04],
       aim: [4.55, 1.08, 3.00],
       dims: 'Ø 265 mm × prof. 102 mm (découpe Ø 223)',
-      heightLabel: '3,02 m (plafond séjour)',
+      heightLabel: '3,02 m (plafond · 4,24 m mur Ouest · 4,04 m mur Nord)',
       targetAz: 'Élévation 45°–65°',
-      note: 'Symétrique de TR par rapport à l\'axe de l\'écran (Z = 2,68 m), à l\'aplomb de l\'avant du canapé et bien dégagée (74 cm) du ventilateur de plafond.'
+      note: 'Symétrique de TR par rapport à l\'axe de l\'écran (entraxe 2,62 m), à 4,24 m du mur Ouest (aplomb avant du canapé) et bien dégagée (74 cm) du ventilateur de plafond.'
     },
     {
       id: 'sr',
@@ -696,7 +697,7 @@
         }
       }
     }
-    // UV sphere for Focal Dôme Flax & viewer heads
+    // UV sphere for viewer heads & selection halos
     addSphere(center, radius, rgba, latSegs = 10, lonSegs = 16, recordObj = true) {
       const rings = [];
       for (let i = 0; i <= latSegs; i++) {
@@ -1160,7 +1161,7 @@
       op.addEdge([0, CEIL_Y, zSouth(0)], [10.85, CEIL_Y, zSouth(10.85)], cEdge);
       op.addEdge([10.85, CEIL_Y, 0], [10.85, CEIL_Y, zSouth(10.85)], cEdge);
       // Front M-80 A & Atmos K-60 ceiling alignment guide lines
-      op.addEdge([0.80, CEIL_Y - 0.01, 0.88], [0.80, CEIL_Y - 0.01, 4.48], [0.06, 0.65, 0.91, 0.72]);
+      op.addEdge([1.00, CEIL_Y - 0.01, 0.88], [1.00, CEIL_Y - 0.01, 4.48], [0.06, 0.65, 0.91, 0.72]);
       op.addEdge([4.24, CEIL_Y - 0.01, 1.42], [4.24, CEIL_Y - 0.01, 4.04], [0.06, 0.73, 0.51, 0.75]);
     }
 
@@ -1348,9 +1349,32 @@
         }
       };
       // Screen bottom bar 86 cm vertical dimension line
-      addHeightCote(0.25, 4.25, 0.86, dimCol, 'z');
+      addHeightCote(0.25, 3.85, 0.86, dimCol, 'z');
       // Centrale DALI M-375 0.69 m height from floor (at Z = 2.35 m)
       addHeightCote(0.05, 2.35, 0.69, [0.96, 0.62, 0.04, 0.88], 'z');
+      // Ceiling placement dimension lines for FR/FL (M-80 A) & TR/TL (Atmos K-60)
+      const addCeilCote = (x0, z0, x1, z1, col) => {
+        const cy = CEIL_Y - 0.012;
+        op.addEdge([x0, cy, z0], [x1, cy, z1], col);
+        const dt = 0.08;
+        if (Math.abs(x1 - x0) > Math.abs(z1 - z0)) {
+          op.addEdge([x0, cy, z0 - dt], [x0, cy, z0 + dt], col);
+          op.addEdge([x1, cy, z1 - dt], [x1, cy, z1 + dt], col);
+        } else {
+          op.addEdge([x0 - dt, cy, z0], [x0 + dt, cy, z0], col);
+          op.addEdge([x1 - dt, cy, z1], [x1 + dt, cy, z1], col);
+        }
+      };
+      const colFront = [0.06, 0.65, 0.91, 0.88];
+      const colAtmos = [0.06, 0.73, 0.51, 0.88];
+      // FR/FL M-80 A: 1.00 m from West wall (at FL), 0.88 m from North wall (at FR), 3.60 m entraxe
+      addCeilCote(0.01, 4.48, 1.00, 4.48, colFront);
+      addCeilCote(1.00, 0.01, 1.00, 0.88, colFront);
+      addCeilCote(1.00, 0.88, 1.00, 4.48, colFront);
+      // TR/TL Atmos K-60: 4.24 m from West wall, 1.42 m from North wall, 2.62 m entraxe
+      addCeilCote(0.01, 4.04, 4.24, 4.04, colAtmos);
+      addCeilCote(4.24, 0.01, 4.24, 1.42, colAtmos);
+      addCeilCote(4.24, 1.42, 4.24, 4.04, colAtmos);
       // SR & SL floor-height verticals (measured from séjour floor Y = 0!)
       if (state.surrMode === 'meuble_k60') {
         addHeightCote(5.21, 0.52, 1.08, [0.96, 0.25, 0.37, 0.88], 'z');
@@ -1641,9 +1665,15 @@
   const dimEls = [];
 
   const DIM_MARKERS = [
-    { id: 'd_scr86',      pos: [0.25, 0.36, 4.30], text: 'Bas écran 86 cm' },
+    { id: 'd_scr86',      pos: [0.25, 0.36, 3.85], text: 'Bas écran 86 cm' },
     { id: 'd_step',       pos: [5.24, 0.28, 6.08], text: 'Marche +52 cm' },
     { id: 'd_h_centrale', pos: [0.06, 0.34, 2.35], text: '↕ 0,69 m', color: '#f59e0b' },
+    { id: 'd_x_front',    pos: [0.46, CEIL_Y - 0.01, 4.48], text: '↔ 1,00 m', color: '#0ea5e9' },
+    { id: 'd_z_fr',       pos: [1.00, CEIL_Y - 0.01, 0.42], text: '↕ 0,88 m', color: '#0ea5e9' },
+    { id: 'd_ent_front',  pos: [1.00, CEIL_Y - 0.01, 3.18], text: '↔ 3,60 m', color: '#0284c7' },
+    { id: 'd_x_atmos',    pos: [2.45, CEIL_Y - 0.01, 4.04], text: '↔ 4,24 m', color: '#10b981' },
+    { id: 'd_z_tr',       pos: [4.24, CEIL_Y - 0.01, 0.68], text: '↕ 1,42 m', color: '#10b981' },
+    { id: 'd_ent_atmos',  pos: [4.24, CEIL_Y - 0.01, 2.73], text: '↔ 2,62 m', color: '#059669' },
     { id: 'd_h_sr',       pos: [5.11, 0.88, 0.08], text: '↕ 1,30 m', color: '#f43f5e' },
     { id: 'd_h_sl',       pos: [5.11, 0.88, zSouth(5.11)-0.08], text: '↕ 1,30 m', color: '#e11d48' }
   ];
