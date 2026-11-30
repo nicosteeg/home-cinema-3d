@@ -238,7 +238,7 @@
 
       <!-- Equipment List -->
       <div class="flex-1 overflow-y-auto scroll-thin p-2.5 space-y-1.5">
-        <div class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Équipements Home Cinema (9)</div>
+        <div class="px-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Équipements Home Cinema (10)</div>
         <div id="equipment-list" class="space-y-1"></div>
 
         <!-- Architectural & Optical Summary -->
@@ -250,6 +250,7 @@
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Distance projection</span><span class="font-mono font-medium">5,00 m (ratio 1,72:1)</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Lens Shift Sony V</span><span class="font-mono font-medium">+19 % (max ±85 %)</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Caisson proj. (L × H)</span><span class="font-mono font-medium">60 cm × base 82 cm</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Ampli AV (sous proj.)</span><span class="font-mono font-medium">Anthem MRX 740 · niche 28 cm</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Frontales FR / FL</span><span class="font-mono font-medium">2× M-80 A · 1,10 m / 3,56 m</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Atmos TR / TL</span><span class="font-mono font-medium">2× K-60 · 4,20 m / 3,25 m</span></div>
             <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Surrounds SR / SL</span><span id="summary-surr" class="font-mono font-medium">DALI K-60 (Ø 26,5 cm) · meuble</span></div>
@@ -409,6 +410,20 @@
       heightLabel: 'Posé à 82 cm (+0,52 m → base 1,34 m / axe 1,445 m)',
       targetAz: 'Ratio 1,35–2,84:1',
       note: 'Intégré et protégé dans le caisson bois élargi à 60 cm (ouvert à l\'avant, fermé dessus/arrière/côtés) à 82 cm au-dessus du niveau salle à manger. Objectif à 1,445 m du sol séjour : le faisceau bas passe à ~1,40 m au-dessus du canapé (+17 cm au-dessus des têtes !).'
+    },
+    {
+      id: 'amp',
+      short: 'Ampli',
+      name: 'Amplificateur AV',
+      model: 'Anthem MRX 740 (8K · 11.2 / 7×140 W)',
+      colorHex: '#f97316',
+      colorRGB: [0.98, 0.45, 0.09],
+      pos: [5.452, DINING_Y + 0.50 + 0.013 + 0.076, 2.69], // shelf at +50 cm (Y=1.02), feet 13 mm, chassis 152 mm -> center Y=1.109
+      aim: [0.255, 1.11, 2.78],
+      dims: '432 L × 152 H × 364 P mm (165 H avec pieds)',
+      heightLabel: 'Niche sous proj. (+50 cm SàM → base 1,02 m, H libre 28 cm)',
+      targetAz: '7×140 W · ARC Genesis',
+      note: 'Intégré dans une niche dédiée de 28 cm de hauteur utile (L 58 × P 56 cm) directement sous le vidéoprojecteur, ouverte à l\'avant (-X) au-dessus du dossier du canapé (78 cm). Dégagement thermique de 11,5 cm au-dessus du châssis + fente d\'aération arrière et ~17 cm à l\'arrière pour le câblage HDMI 2.1 et les 7 canaux.'
     }
   ];
 
@@ -1018,9 +1033,21 @@
       wingTarget.addBox(5.49, (DINING_Y + mbTopY)/2, 1.33, 0.50, 0.70, 2.06, woodWing, 0, true);
     }
 
-    // 2) CENTRAL WIDENED 60 cm PROJECTOR BAY + PROTECTIVE ENCLOSURE (Z = 2.36..3.02, X = 5.24..5.84)
-    // Lower solid cabinet up to 82 cm above dining floor (Y = 0.52..1.34)
-    op.addBox(5.54, (DINING_Y + projShelfY)/2, 2.69, 0.60, 0.82, 0.66, C.woodWarm, 0, true);
+    // 2) CENTRAL WIDENED 60 cm AV TOWER: ANTHEM MRX 740 + SONY VPL-XW6100 (Z = 2.36..3.02, X = 5.24..5.84)
+    // Lower solid plinth up to +50 cm above dining floor (Y = 0.52..1.02 m, clears 78 cm sofa backrest by +24 cm!)
+    const ampShelfY = DINING_Y + 0.50;    // 1.02 m above séjour floor
+    const projShelfBot = projShelfY - 0.04; // 1.30 m (28 cm internal height for 16.5 cm Anthem MRX 740 -> 11.5 cm cooling clearance!)
+    op.addBox(5.54, (DINING_Y + ampShelfY)/2, 2.69, 0.60, ampShelfY - DINING_Y, 0.66, C.woodWarm, 0, true);
+    // Dark matte shelf surface inside amplifier niche
+    op.addBox(5.52, ampShelfY + 0.006, 2.69, 0.54, 0.012, 0.58, [0.15, 0.16, 0.19, 1.0], 0, false);
+    // Amplifier enclosure walls (North cheek, South cheek, East back — OPEN AT FRONT -X just like projector!)
+    hoodTarget.addBox(5.54, (ampShelfY + projShelfBot)/2, 2.38, 0.60, projShelfBot - ampShelfY, 0.04, woodHood, 0, true);     // North side wall
+    hoodTarget.addBox(5.54, (ampShelfY + projShelfBot)/2, 3.00, 0.60, projShelfBot - ampShelfY, 0.04, woodHood, 0, true);     // South side wall
+    hoodTarget.addBox(5.82, (ampShelfY + projShelfBot)/2, 2.69, 0.04, projShelfBot - ampShelfY, 0.66, woodHoodDark, 0, true); // East rear protective wall
+    // Rear thermal ventilation slot on East dining-side panel (for Anthem Class-AB heat exhaust)
+    op.addBox(5.842, projShelfBot - 0.06, 2.69, 0.006, 0.06, 0.42, [0.16, 0.17, 0.20, 1.0], 0, false);
+    // Horizontal 4 cm oak divider shelf supporting Sony projector (Y = 1.30..1.34 m)
+    op.addBox(5.54, (projShelfBot + projShelfY)/2, 2.69, 0.60, 0.04, 0.66, C.woodWarm, 0, true);
     // Dark matte shelf surface inside projector cavity
     op.addBox(5.52, projShelfY + 0.008, 2.69, 0.54, 0.016, 0.58, [0.15, 0.16, 0.19, 1.0], 0, false);
     // Protective hood enclosing North cheek, South cheek, East back & Top lid — OPEN AT FRONT (-X)!
@@ -1285,12 +1312,37 @@
         // Iconic central ACF glass lens protruding slightly on -X face
         op.addCylinder([x - 0.258, y, z], [x - 0.292, y, z], 0.068, 0.064, [0.22, 0.24, 0.28, 1.0], 18);
         op.addCylinder([x - 0.292, y, z], [x - 0.298, y, z], 0.052, 0.050, [0.45, 0.72, 0.98, 1.0], 16);
+      } else if (eq.id === 'amp') {
+        // Anthem MRX 740 8K AV Receiver (432 W × 152 H × 364 D mm + 13 mm feet), front faceplate facing -X
+        op.addBox(x, y, z, 0.364, 0.152, 0.432, [0.12, 0.13, 0.16, 1.0], 0, true, hiCol);
+        // Machined dark brushed-aluminum front faceplate on -X face
+        op.addBox(x - 0.184, y, z, 0.008, 0.148, 0.428, [0.17, 0.18, 0.22, 1.0], 0, true);
+        // Highlighted top accent strip + top ventilation slots
+        op.addBox(x, y + 0.078, z, 0.32, 0.006, 0.38, hiCol, 0, false);
+        for (const vx of [-0.08, 0.00, 0.08]) {
+          op.addBox(x + vx, y + 0.081, z, 0.045, 0.003, 0.30, [0.06, 0.07, 0.09, 1.0], 0, false);
+        }
+        // 4 rubber isolation feet (13 mm tall) resting on amp shelf
+        for (const [fx, fz] of [[-0.14,-0.17],[0.14,-0.17],[-0.14,0.17],[0.14,0.17]]) {
+          op.addCylinder([x+fx, y-0.089, z+fz], [x+fx, y-0.076, z+fz], 0.022, 0.022, darkBody, 8);
+        }
+        // Signature Anthem left OLED display glass window (left side = -Z when viewed from living room!)
+        op.addBox(x - 0.190, y + 0.008, z - 0.072, 0.005, 0.054, 0.138, [0.05, 0.08, 0.12, 1.0], 0, false);
+        op.addBox(x - 0.193, y + 0.012, z - 0.072, 0.003, 0.014, 0.105, [0.35, 0.82, 0.98, 1.0], 0, false); // crisp OLED readout bar
+        // Power button LED on far left (-Z)
+        op.addCylinder([x - 0.188, y + 0.015, z - 0.175], [x - 0.194, y + 0.015, z - 0.175], 0.009, 0.009, hiCol, 10);
+        // Iconic large machined rotary volume knob on right (+Z)
+        op.addCylinder([x - 0.186, y, z + 0.145], [x - 0.205, y, z + 0.145], 0.025, 0.023, [0.24, 0.26, 0.31, 1.0], 18);
+        op.addCylinder([x - 0.205, y, z + 0.145], [x - 0.208, y, z + 0.145], 0.022, 0.021, hiCol, 16);
+        if (isSel) {
+          tr.addBox(x, y, z, 0.42, 0.21, 0.49, [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], 0.24], 0, false, null, false);
+        }
       }
 
       // ---------------------------------------------------------------------
       // H. ACOUSTIC DISPERSION CONES & SIGHTLINES TO MLP
       // ---------------------------------------------------------------------
-      if (state.showCones && eq.id !== 'proj' && eq.id !== 'sub') {
+      if (state.showCones && eq.id !== 'proj' && eq.id !== 'sub' && eq.id !== 'amp') {
         const coneCol = [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], isSel ? 0.26 : 0.11];
         const rayCol  = [eq.colorRGB[0], eq.colorRGB[1], eq.colorRGB[2], isSel ? 0.88 : 0.42];
         const isMeubleSurr = (state.surrMode === 'meuble_k60' && (eq.id === 'sr' || eq.id === 'sl'));
@@ -1726,6 +1778,8 @@
       if (eq.id === 'sub' && state.surrMode === 'meuble_k60') {
         if (state.subMode === 'rear_bench_north') pinPos = [5.62, 0.72, 0.33];
         else if (state.subMode === 'rear_bench')  pinPos = [5.62, 0.72, 5.28];
+      } else if (eq.id === 'amp') {
+        pinPos = [5.22, 1.23, 2.98]; // upper-right edge of amp bay: unobstructed OLED faceplate & clear of Proj in top view!
       }
       const p = projectPoint(pinPos, mvp, w, h);
       if (!p || p.x < -40 || p.x > w + 40 || p.y < -20 || p.y > h + 20) {
@@ -1783,6 +1837,7 @@
         (isSel
           ? 'bg-[var(--secondary)] border-[var(--primary)]'
           : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]');
+      const rightTag = eq.id === 'proj' ? '5,00 m' : (eq.id === 'amp' ? '7×140 W' : ac.dist.toFixed(2) + ' m');
       btn.innerHTML = `
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${eq.colorHex}"></span>
@@ -1791,7 +1846,7 @@
             <div class="text-[var(--muted-foreground)] truncate">${eq.model}</div>
           </div>
         </div>
-        <span class="font-mono text-[var(--muted-foreground)] shrink-0">${eq.id === 'proj' ? '5,00 m' : ac.dist.toFixed(2) + ' m'}</span>
+        <span class="font-mono text-[var(--muted-foreground)] shrink-0">${rightTag}</span>
       `;
       btn.addEventListener('click', () => selectEquipment(eq.id, false));
       btn.addEventListener('dblclick', () => selectEquipment(eq.id, true));
@@ -1822,6 +1877,22 @@
         <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)] col-span-2">
           <div class="text-[var(--muted-foreground)]">Intégration · Dimensions</div>
           <div class="font-mono font-medium">Caisson bois 60 cm · ouverture avant</div>
+          <div class="font-mono text-[var(--muted-foreground)]">${eq.dims}</div>
+        </div>
+      `;
+    } else if (eq.id === 'amp') {
+      metricsEl.innerHTML = `
+        <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Niche sous proj.</div>
+          <div class="font-mono font-semibold">Base 1,02 m · H 28 cm</div>
+        </div>
+        <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">Ventilation / Câbles</div>
+          <div class="font-mono font-semibold">+11,5 cm haut · 17 cm arr.</div>
+        </div>
+        <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)] col-span-2">
+          <div class="text-[var(--muted-foreground)]">Intégration · Dimensions</div>
+          <div class="font-mono font-medium">Meuble 60 cm · ouverture avant (-X)</div>
           <div class="font-mono text-[var(--muted-foreground)]">${eq.dims}</div>
         </div>
       `;
@@ -1867,6 +1938,7 @@
       else { yaw = 0.35; pitch = 0.26; dist = 2.9; }
     }
     else if (eq.id === 'proj') { yaw = -1.15; pitch = 0.22; dist = 2.7; }
+    else if (eq.id === 'amp')  { yaw = -1.42; pitch = 0.16; dist = 2.35; }
     animateCameraTo({ yaw, pitch, dist, target: [...eq.pos] }, 480);
   }
 

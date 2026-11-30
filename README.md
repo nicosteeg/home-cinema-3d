@@ -12,3 +12,4 @@ Modèle 3D interactif WebGL à l'échelle du séjour home cinema (37 m², HSP 3,
 - **TR & TL** : **2× DALI Phantom K-60** encastrées au plafond Atmos (`3,02 m`, à `X = 4,20 m` du mur Ouest, `Y = 1,155 m` / `4,405 m` du mur Nord, `entraxe 3,25 m`, `2,56 m` / élévation `+48,9°`)
 - **Subwoofer** : SVS 2000 encastré sous le meuble bois derrière le canapé (extrémité Nord par défaut, 4 positions testables)
 - **Vidéoprojecteur** : Sony VPL-XW6100 intégré dans le caisson bois élargi à `60 cm` (tablette à `82 cm`, ouverture avant)
+- **Amplificateur AV** : **Anthem MRX 740** (`432 × 152 × 364 mm`, `165 mm` avec pieds) encastré dans une niche dédiée de `28 cm` directement sous le vidéoprojecteur (base à `+50 cm` du sol SàM / `1,02 m` du sol séjour, ouverture avant `-X`, `+11,5 cm` de ventilation haute)
