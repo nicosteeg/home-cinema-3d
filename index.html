@@ -133,7 +133,7 @@
       <div class="absolute bottom-3 left-3 z-20 flex flex-col gap-1.5 max-w-[calc(100%-24px)] pointer-events-none">
         <div class="pointer-events-auto hud-glass flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg backdrop-blur border border-[var(--border)] shadow-sm text-xs">
           <label class="flex items-center gap-1.5 cursor-pointer select-none pr-1">
-            <input id="opt-xray" type="checkbox" class="accent-[var(--primary)]" />
+            <input id="opt-xray" type="checkbox" checked class="accent-[var(--primary)]" />
             <span>Rayons X</span>
           </label>
           <span class="text-[var(--border)]">|</span>
@@ -148,7 +148,7 @@
           </label>
           <span class="text-[var(--border)]">|</span>
           <label class="flex items-center gap-1.5 cursor-pointer select-none pr-1">
-            <input id="opt-cones" type="checkbox" checked class="accent-[var(--primary)]" />
+            <input id="opt-cones" type="checkbox" class="accent-[var(--primary)]" />
             <span>Cônes audio</span>
           </label>
           <span class="text-[var(--border)]">|</span>
@@ -432,10 +432,10 @@
     selectedId: 'proj',
     subMode: 'rear_bench_north', // 'rear_bench_north' | 'rear_bench' | 'north_bench' | 'plan_orig'
     surrMode: 'meuble_k60',      // 'meuble_k60' | 'walls_k60'
-    xray: false,
+    xray: true,
     cutSouth: false,
     showCeiling: false,
-    showCones: true,
+    showCones: false,
     showBeam: true,
     screenDown: true,
     screenProgress: 1.0,
